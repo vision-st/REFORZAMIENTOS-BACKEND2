@@ -26,10 +26,11 @@ Se usa una arquitectura en capas clásica:
 - `exception`
 - `config`
 
-## Base de datos
+## Base de datos y documentación
 
 - H2 en memoria
 - consola disponible en `/h2-console`
+- Swagger UI disponible en `/swagger-ui.html`
 
 ## Endpoints principales
 
@@ -59,6 +60,11 @@ El proyecto carga libros de ejemplo al iniciar.
 ```bash
 ./mvnw spring-boot:run
 ```
+
+Luego se puede revisar:
+- API: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- H2 Console: `http://localhost:8080/h2-console`
 
 ## Propósito del reforzamiento
 

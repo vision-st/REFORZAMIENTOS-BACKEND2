@@ -2,4 +2,8 @@
 target/
 .idea/
 .vscode/
+.settings/
+.project
+.classpath
+*.iml
 *.log

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Biblioteca Demo · JWT</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<header class="hero"><h1>Biblioteca Demo · JWT</h1><p>Cliente web simple para obtener un JWT y consumir la API de biblioteca protegida.</p></header>
+<main class="container">
+<section class="card"><span class="badge">Backend esperado</span><p class="small">Cliente web: <strong>http://localhost:8092</strong><br>Backend: <strong th:text="${backendUrl}">http://localhost:8080</strong><br>Mecanismo: <strong>Login + Bearer token</strong></p></section>
+<section class="grid">
+<article class="card"><span class="badge">Público</span><h2>Consultar libros</h2><form th:action="@{/books}" th:object="${demoRequest}" method="post" class="stack"><label for="category">Categoría opcional</label><input id="category" th:field="*{category}" placeholder="Programacion"><button class="btn-primary" type="submit">Consultar libros</button></form></article>
+<article class="card"><span class="badge">Login</span><h2>Obtener JWT</h2><form th:action="@{/auth/login}" th:object="${demoRequest}" method="post" class="stack"><label for="username">Usuario</label><input id="username" th:field="*{username}" placeholder="lector1 o analista1"><label for="password">Contraseña</label><input id="password" type="password" th:field="*{password}" placeholder="clave"><button class="btn-danger" type="submit">Solicitar token</button></form></article>
+<article class="card"><span class="badge">Protegido</span><h2>Consultar préstamos activos</h2><form th:action="@{/loans/active}" th:object="${demoRequest}" method="post" class="stack"><label for="token">JWT</label><textarea id="token" th:field="*{token}" placeholder="Pegar o reutilizar JWT"></textarea><button class="btn-secondary" type="submit">Consultar préstamos activos</button></form></article>
+</section>
+<section class="card" th:if="${tokenGenerado != null}"><span class="badge">Token emitido</span><div class="response ok"><pre th:text="${tokenGenerado}">jwt</pre></div></section>
+<section class="card" th:if="${accion != null}"><h2 th:text="${accion}">Resultado</h2><div class="http-grid"><div class="http-box"><p><strong>Request</strong></p><p class="small">Método: <span class="code" th:text="${requestMethod}">GET</span></p><p class="small">URL: <span class="code" th:text="${backendUrl + requestPath}">http://localhost:8080</span></p><p class="small">Authorization: <span class="code" th:text="${requestAuthorization}">Sin cabecera</span></p><div th:if="${requestBody != null}"><p class="small">Body</p><pre th:text="${requestBody}">{}</pre></div></div><div class="http-box"><p><strong>Response</strong></p><p class="small">Estado: <span class="code" th:text="${status}">200</span></p><div th:class="${esError} ? 'response error' : 'response ok'"><pre th:text="${respuesta}">response</pre></div></div></div></section>
+</main></body></html>

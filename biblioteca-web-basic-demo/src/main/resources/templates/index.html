@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Biblioteca Demo · Security Basic</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<header class="hero"><h1>Biblioteca Demo · Security Basic</h1><p>Cliente web simple para probar la API de biblioteca con seguridad básica.</p></header>
+<main class="container">
+<section class="card"><span class="badge">Backend esperado</span><p class="small">Cliente web: <strong>http://localhost:8091</strong><br>Backend: <strong th:text="${backendUrl}">http://localhost:8080</strong><br>Mecanismo: <strong>Basic Auth opcional</strong></p></section>
+<section class="grid">
+<article class="card"><span class="badge">Público</span><h2>Consultar libros</h2><form th:action="@{/books}" th:object="${demoRequest}" method="post" class="stack"><label for="category">Categoría opcional</label><input id="category" th:field="*{category}" placeholder="Programacion"><button class="btn-primary" type="submit">Consultar libros</button></form></article>
+<article class="card"><span class="badge">Protegido</span><h2>Consultar préstamos activos</h2><form th:action="@{/loans/active}" th:object="${demoRequest}" method="post" class="stack"><label for="username">Usuario</label><input id="username" th:field="*{username}" placeholder="usuario"><label for="password">Contraseña</label><input id="password" type="password" th:field="*{password}" placeholder="contraseña"><button class="btn-secondary" type="submit">Consultar préstamos activos</button></form></article>
+</section>
+<section class="card" th:if="${accion != null}"><h2 th:text="${accion}">Resultado</h2><div class="http-grid"><div class="http-box"><p><strong>Request</strong></p><p class="small">Método: <span class="code" th:text="${requestMethod}">GET</span></p><p class="small">URL: <span class="code" th:text="${backendUrl + requestPath}">http://localhost:8080</span></p><p class="small">Authorization: <span class="code" th:text="${requestAuthorization}">Sin cabecera</span></p></div><div class="http-box"><p><strong>Response</strong></p><p class="small">Estado: <span class="code" th:text="${status}">200</span></p><div th:class="${esError} ? 'response error' : 'response ok'"><pre th:text="${respuesta}">response</pre></div></div></div></section>
+</main></body></html>
